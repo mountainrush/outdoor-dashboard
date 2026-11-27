@@ -161,13 +161,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sec-h .eyebrow{white-space:nowrap}
 
 /* ---------- Webcam bento ---------- */
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
 .cam{position:relative;border-radius:var(--r);overflow:hidden;cursor:zoom-in;aspect-ratio:16/9;
   background:#0b111c;border:1px solid var(--stroke);isolation:isolate;
   box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.cam.big{grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
-.cam.side{grid-column:span 2}
-.cam.third{grid-column:span 2}
+.cam.big{grid-column:span 8;grid-row:span 2;aspect-ratio:auto}
+.cam.side{grid-column:span 4}
+.cam.third{grid-column:span 3}
 .cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),opacity .9s var(--ease);opacity:0}
 .cam img.ok{opacity:1}
 .cam:hover img{transform:scale(1.045)}
@@ -238,7 +238,7 @@ details.more p{margin-top:8px;line-height:1.55}
 
 /* Radar */
 .radar{display:flex;flex-direction:column}
-.rtime{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ice);margin-left:6px;font-weight:400}
+.rtime{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ice);margin-left:6px;font-weight:400;display:inline-block;min-width:5ch;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rctl .pill{cursor:pointer}
 .rctl svg{width:14px;height:14px}
 .rmap-wrap{position:relative;flex:1;min-height:380px;border-radius:18px;overflow:hidden;border:1px solid var(--stroke)}
@@ -253,9 +253,9 @@ details.more p{margin-top:8px;line-height:1.55}
 .home-pin i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #5cc8ff;animation:ping 2s infinite}
 @keyframes ping{to{transform:scale(3.2);opacity:0}}
 .home-pin span{position:absolute;left:12px;top:-9px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 6px #000;white-space:nowrap}
-.rbar{display:flex;gap:3px;margin-top:12px;align-items:flex-end}
-.rbar button{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.12);transition:all .25s}
-.rbar button.on{background:var(--ice);height:10px}
+.rbar{display:flex;gap:3px;margin-top:12px;align-items:center;height:12px;flex:0 0 12px;contain:layout}
+.rbar button{flex:1;min-width:0;height:10px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.12);transform:scaleY(.6);transition:transform .25s,background-color .25s}
+.rbar button.on{background:var(--ice);transform:none}
 .rbar button.fut{background:rgba(255,179,107,.3)}
 .rbar button.fut.on{background:var(--warm)}
 .rlegend{display:flex;align-items:center;gap:8px;margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--faint)}
@@ -297,8 +297,29 @@ details.more p{margin-top:8px;line-height:1.55}
 .planets .chip{padding:5px 10px;font-size:12px;border-radius:99px}
 .planets .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
 
+/* Messnetz Thurntaler */
+.duo.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.duo.even .sn-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.st-tile{padding:13px 15px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);min-width:0}
+.st-tile.snow{background:linear-gradient(150deg,rgba(143,216,255,.14),rgba(143,216,255,.03));border-color:rgba(143,216,255,.22)}
+.st-tile .k{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.st-tile .big{font-size:34px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:2px 0 6px;line-height:1.1}
+.st-tile .big small{font-size:14px;color:var(--muted);margin-left:3px}
+.st-row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);padding:5px 0;border-top:1px solid rgba(255,255,255,.05)}
+.st-row b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-row b.up{color:#7dffb0}
+.st-row b.dn{color:var(--warm)}
+.warr{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:4px}
+.mchart{position:relative}
+.mchart svg{display:block;width:100%;height:auto;overflow:visible}
+.cam .src{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.08em;opacity:.6;margin-left:6px}
+
 @media (max-width:1100px){
-  .duo,.duo.flip{grid-template-columns:minmax(0,1fr)}
+  .duo,.duo.flip,.duo.even{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .st-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
   .sn-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -464,9 +485,18 @@ footer a:hover{color:var(--muted)}
 
   <div class="sec-h reveal" style="animation-delay:.35s">
     <h3>Live <em>Webcams</em></h3>
-    <span class="eyebrow">6 Kameras · Bilder alle 10 min neu</span>
+    <span class="eyebrow">7 Kameras · Bilder alle 10 min neu</span>
   </div>
   <section class="bento" id="cams"></section>
+
+  <div class="sec-h reveal" style="animation-delay:.45s">
+    <h3>Messnetz <em>Thurntaler</em></h3>
+    <span class="eyebrow">Lawinenwarndienst Tirol · Schneestation 2.193 m · Windstation 2.408 m</span>
+  </div>
+  <section class="duo even">
+    <article class="glass panel reveal" id="stations" style="animation-delay:.47s"><div class="skel-txt">Messstationen werden geladen …</div></article>
+    <article class="glass panel reveal" id="snowthu" style="animation-delay:.49s"><div class="skel-txt">Schneehöhen Thurntaler werden geladen …</div></article>
+  </section>
 
   <div class="sec-h reveal" style="animation-delay:.5s">
     <h3>Schnee &amp; <em>Sterne</em></h3>
@@ -478,7 +508,7 @@ footer a:hover{color:var(--muted)}
   </section>
 
   <footer>
-    <span>Webcams © <a href="https://www.bergfex.at/sillian/webcams/" target="_blank" rel="noopener">bergfex</a> · Wetter: <a href="https://data.hub.geosphere.at" target="_blank" rel="noopener">GeoSphere Austria</a> (Station Sillian + AROME 1 km, CC BY 4.0) · Trend ab Tag 4: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Lawinen: <a href="https://lawinen.report" target="_blank" rel="noopener">Lawinenwarndienst Tirol</a> · Radar: <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a> · Astronomie: astronomy-engine</span>
+    <span>Webcams © <a href="https://www.bergfex.at/sillian/webcams/" target="_blank" rel="noopener">bergfex</a> und <a href="https://www.megacam.at/webcam/innervillgraten/" target="_blank" rel="noopener">megacam.at</a> · Wetter: <a href="https://data.hub.geosphere.at" target="_blank" rel="noopener">GeoSphere Austria</a> (Station Sillian + AROME 1 km, CC BY 4.0) · Trend ab Tag 4: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Lawinen &amp; Stationen Thurntaler: <a href="https://lawinen.report" target="_blank" rel="noopener">Lawinenwarndienst Tirol</a>, TIWAG · Radar: <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a> · Astronomie: astronomy-engine</span>
     <span>Klick auf ein Bild = Vollbild · ← → blättern · Esc schließen</span>
   </footer>
 </div>
@@ -518,7 +548,10 @@ const CAMS = [
   { id:8983,  name:'Bergstation Außervillgraten', tag:'Thurntaler',      alt:'2.200 m', cls:'third' },
   { id:21849, name:'Kreuzspitze',                 tag:'Innervillgraten', alt:'2.614 m', cls:'third' },
   { id:7355,  name:'Kalkstein',                   tag:'Innervillgraten', alt:'1.650 m', cls:'third' },
+  { name:'Blick Richtung Dorf', tag:'Innervillgraten', alt:'1.400 m', cls:'third', credit:'megacam',
+    img:'https://www.megacam.at/webcam/innervillgraten/current/1200.jpg', link:'https://www.megacam.at/webcam/innervillgraten/' },
 ];
+CAMS.forEach(c=>{ if(c.id){ c.img = `https://images.bergfex.at/webcams/?id=${c.id}&format=4`; c.link = `https://www.bergfex.at/sillian/webcams/c${c.id}/`; c.credit = 'bergfex'; } });
 const REFRESH_MIN = 10;
 
 /* ================= Wetter-Icons ================= */
@@ -699,7 +732,7 @@ function renderWeather(w, ctx){
   // Aktuell: Messwert (Station) bevorzugt, sonst Modell
   const temp = st?.temp ?? cur.temp, wind = st?.wind ?? cur.wind, wdir = st?.wdir ?? cur.wdir, gust = st?.gust ?? cur.gust;
   NOW[w.key] = { t:temp, measured:!!st };
-  const badge = st ? `<span class="badge meas" title="Messung GeoSphere-Station Sillian">gemessen ${hm(st.t)}</span>`
+  const badge = st ? `<span class="badge meas" title="Messung ${st.src || 'GeoSphere-Station Sillian'}">gemessen ${hm(st.t)}</span>`
                    : `<span class="badge model" title="GeoSphere AROME 1 km, höhenkorrigiert auf ${w.ele} m">Modell · ${hm(cur.t)}</span>`;
 
   // Tage: GeoSphere für vollständig abgedeckte Tage, danach Open-Meteo-Trend
@@ -766,17 +799,19 @@ async function loadAllWeather(){
   const midnight = new Date(new Date().toLocaleString('en-US',{timeZone:TZ})); // lokale Zeit
   const sinceLocalMidnight = new Date(Date.now() - (midnight.getHours()*36e5 + midnight.getMinutes()*6e4));
   const histFrom = new Date(Math.min(+sinceLocalMidnight, Date.now() - 12.5*36e5));
-  const [fcR, stR, histR, trR] = await Promise.allSettled([
-    fetchForecast(), fetchStation(STATION_SILLIAN), fetchStationHistory(STATION_SILLIAN, histFrom), fetchTrend()
+  const [fcR, stR, histR, trR, lwdR] = await Promise.allSettled([
+    fetchForecast(), fetchStation(STATION_SILLIAN), fetchStationHistory(STATION_SILLIAN, histFrom), fetchTrend(), LWD ?? loadLwd()
   ]);
   const fc = fcR.status==='fulfilled' ? fcR.value : null;
   const trend = trR.status==='fulfilled' ? trR.value : null;
+  const lwd = lwdR.status==='fulfilled' ? lwdR.value : null;
+  const stBerg = thuStation(lwd), histBerg = stBerg ? thuHist(lwd) : null;
   LAST_FC = fc;
   LIVE_SNOW = stR.status==='fulfilled' ? stR.value.snow : null;
   WEATHER.forEach((w,i)=>renderWeather(w, {
     fc: fc ? fc[i] : null,
-    st: w.station && stR.status==='fulfilled' ? stR.value : null,
-    hist: w.station && histR.status==='fulfilled' ? histR.value : null,
+    st: w.station ? (stR.status==='fulfilled' ? stR.value : null) : (w.key==='berg' ? stBerg : null),
+    hist: w.station ? (histR.status==='fulfilled' ? histR.value : null) : (w.key==='berg' ? histBerg : null),
     trend: trend ? trend[i] : null,
   }));
   [fcR, stR, histR, trR].forEach(x=>{ if(x.status==='rejected') console.warn('Wetterquelle nicht erreichbar:', x.reason); });
@@ -800,7 +835,7 @@ function renderChips(){
 }
 
 /* ================= Webcams ================= */
-const camSrc = id => `https://images.bergfex.at/webcams/?id=${id}&format=4&t=${Math.floor(Date.now()/60000)}`;
+const camSrc = c => `${c.img}${c.img.includes('?')?'&':'?'}t=${Math.floor(Date.now()/60000)}`;
 function renderCams(){
   const wrap = document.getElementById('cams');
   wrap.innerHTML = CAMS.map((c,i)=>`
@@ -810,7 +845,7 @@ function renderCams(){
       <div class="ttop"><span class="live"><span class="dot"></span>LIVE</span><span class="alt">${c.alt}</span></div>
       <div class="cap">
         <div><div class="tag">${c.tag}</div><div class="nm">${c.name}</div></div>
-        <a class="go" href="https://www.bergfex.at/sillian/webcams/c${c.id}/" target="_blank" rel="noopener" title="Archiv auf bergfex" onclick="event.stopPropagation()">${EXT}</a>
+        <a class="go" href="${c.link}" target="_blank" rel="noopener" title="Archiv auf ${c.credit}" onclick="event.stopPropagation()">${EXT}</a>
       </div>
     </article>`).join('');
   wrap.querySelectorAll('.cam').forEach(el=>{
@@ -820,7 +855,7 @@ function renderCams(){
 }
 function refreshCams(){
   document.querySelectorAll('.cam').forEach(el=>{
-    const c = CAMS[+el.dataset.i], img = el.querySelector('img'), src = camSrc(c.id);
+    const c = CAMS[+el.dataset.i], img = el.querySelector('img'), src = camSrc(c);
     const pre = new Image();
     pre.onload = () => { img.src = src; img.classList.add('ok'); if(c.cls==='big') setBg(src); };
     pre.src = src;
@@ -836,11 +871,12 @@ let lbI = 0;
 const lb = document.getElementById('lb');
 function openLb(i){
   lbI = (i + CAMS.length) % CAMS.length; const c = CAMS[lbI];
-  document.getElementById('lbimg').src = camSrc(c.id);
+  document.getElementById('lbimg').src = camSrc(c);
   document.getElementById('lbimg').alt = 'Webcam ' + c.name;
   document.getElementById('lbtag').textContent = `${c.tag} · ${c.alt}`;
   document.getElementById('lbname').textContent = c.name;
-  document.getElementById('lblink').href = `https://www.bergfex.at/sillian/webcams/c${c.id}/`;
+  document.getElementById('lblink').href = c.link;
+  document.getElementById('lblink').firstChild.textContent = `Archiv auf ${c.credit} `;
   lb.classList.add('open');
 }
 const closeLb = () => lb.classList.remove('open');
@@ -1173,6 +1209,293 @@ async function loadSnow(){
   }
 }
 
+/* ================= Messnetz Thurntaler (Lawinenwarndienst Tirol / TIWAG) ================= */
+const LWD_GEOJSON = 'https://static.avalanche.report/weather_stations/stations.geojson';
+const SMET_URL = (kind, id) => `https://wiski.tirol.gv.at/lawine/grafiken/smet/${kind}/${id}.smet.gz`;
+const THU_SNOW = { id:'4f68f833-0d53-8347-5594-1f52cb787ae9', smet:'4f68f833-0d53-8347-5594-1f52cb787ae9', ele:2193 };
+const THU_WIND = { id:'e8b42ce4-3fc3-5c3a-c16f-7429f7350b78', smet:'STHU1', ele:2408 };
+const LR_LINK = id => `https://lawinen.report/weather/stations?activeRegion=AT-07&searchText=thurntaler&station=${id}`;
+const K0 = 273.15;
+
+function parseSmet(text){
+  const lines = text.split('\n'); let fields = [], nodata = -777, i = 0;
+  for(; i < lines.length; i++){
+    const l = lines[i].trim();
+    if(/^fields\s*=/.test(l)) fields = l.split('=')[1].trim().split(/\s+/);
+    else if(/^nodata\s*=/.test(l)) nodata = +l.split('=')[1];
+    else if(l === '[DATA]'){ i++; break; }
+  }
+  const rows = [];
+  for(; i < lines.length; i++){
+    const p = lines[i].trim().split(/\s+/); if(p.length < fields.length) continue;
+    const o = { t:new Date(p[0]) };
+    for(let k = 1; k < fields.length; k++){ const v = +p[k]; o[fields[k]] = (v === nodata || Number.isNaN(v)) ? null : v; }
+    rows.push(o);
+  }
+  return rows;
+}
+async function fetchSmet(kind, id){
+  const res = await fetch(SMET_URL(kind, id), { cache:'no-cache' });
+  if(!res.ok) throw new Error('SMET ' + res.status);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  let text;
+  if(buf[0] === 0x1f && buf[1] === 0x8b){
+    const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    text = await new Response(ds).text();
+  } else text = new TextDecoder().decode(buf);
+  if(!text.startsWith('SMET')) throw new Error('kein SMET');
+  return parseSmet(text);
+}
+
+// Ein gemeinsamer Abruf pro Aktualisierung (Wetterkarte, Stationen und Schneeverlauf nutzen ihn)
+let LWD = null;
+function loadLwd(){
+  return LWD = (async ()=>{
+    const [geo, snowW, windW] = await Promise.allSettled([getJSON(LWD_GEOJSON), fetchSmet('woche', THU_SNOW.smet), fetchSmet('woche', THU_WIND.smet)]);
+    const feat = id => geo.status === 'fulfilled' ? geo.value.features.find(f => f.id === id)?.properties ?? null : null;
+    [geo, snowW, windW].forEach(x=>{ if(x.status === 'rejected') console.warn('LWD Tirol:', x.reason); });
+    return { snow:feat(THU_SNOW.id), wind:feat(THU_WIND.id),
+      snowW: snowW.status === 'fulfilled' ? snowW.value : null, windW: windW.status === 'fulfilled' ? windW.value : null };
+  })();
+}
+const lastWith = (rows, k) => { if(!rows) return null; for(let i = rows.length-1; i >= 0; i--) if(rows[i][k] != null) return rows[i]; return null; };
+
+// Aktuelle Messung Windstation (für die Thurntaler-Wetterkarte)
+function thuStation(l){
+  const w = lastWith(l?.windW, 'TA');
+  if(!w || Date.now() - w.t > 3*36e5) return null;
+  const s = lastWith(l?.snowW, 'HS');
+  return { t:w.t, temp:w.TA - K0, wind:(w.VW ?? 0)*3.6, gust:(w.VW_MAX ?? 0)*3.6, wdir:w.DW ?? 0, rh:w.RH != null ? w.RH*100 : null,
+           snow: s && Date.now() - s.t < 6*36e5 ? s.HS*100 : (l?.snow?.HS ?? null),
+           src:'Windstation Thurntaler 2.408 m (Lawinenwarndienst Tirol)' };
+}
+function thuHist(l){ return l?.windW ? l.windW.filter(x => x.TA != null).map(x => ({ t:x.t, temp:x.TA - K0 })) : null; }
+
+const WARR = deg => `<svg class="warr" viewBox="0 0 12 12" style="transform:rotate(${(deg+180)%360}deg)"><path d="M6 1 10 10 6 8 2 10z" fill="var(--ice)"/></svg>`;
+const sgn = (v, u='') => v == null ? '–' : `${v > 0.5 ? '+' : v < -0.5 ? '−' : '±'}${r(Math.abs(v))}${u}`;
+const nf1 = v => v.toLocaleString('de-DE', { maximumFractionDigits:1 });
+
+// Mehrspurige 7-Tage-Grafik mit gemeinsamem Tooltip
+function multiStrip(strips, t0, t1){
+  const W = 760, pl = 36, pr = 10, gap = 16, sh = 62, pb = 22;
+  const H = strips.length*(sh+gap) - gap + pb;
+  const X = t => pl + (t - t0)/(t1 - t0)*(W - pl - pr);
+  let svg = '', top = 0;
+  strips.forEach(s=>{
+    const vals = s.series.flatMap(se => se.pts.map(p => p.v)).filter(v => v != null);
+    if(!vals.length){ top += sh + gap; return; }
+    let mn = s.min ?? Math.min(...vals), mx = Math.max(...vals);
+    if(s.min == null) mn = Math.floor(mn - 1); mx = Math.ceil(mx + (mx - mn)*.1 + .5);
+    const Y = v => top + (1 - (v - mn)/(mx - mn || 1))*sh;
+    s.Y = Y; s.top = top;
+    svg += `<rect x="${pl}" y="${top}" width="${W-pl-pr}" height="${sh}" fill="rgba(255,255,255,.02)" rx="6"/>
+      <text x="${pl+8}" y="${top+13}" font-size="10" fill="rgba(232,238,248,.45)" font-family="JetBrains Mono" letter-spacing=".1em">${s.label}</text>
+      <text x="${pl-6}" y="${top+9}" text-anchor="end" font-size="10" fill="rgba(232,238,248,.38)" font-family="JetBrains Mono">${r(mx)}</text>
+      <text x="${pl-6}" y="${top+sh}" text-anchor="end" font-size="10" fill="rgba(232,238,248,.38)" font-family="JetBrains Mono">${r(mn)}</text>`;
+    if(s.zero && mn < 0 && mx > 0) svg += `<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.15)" stroke-dasharray="3 3"/>`;
+    s.series.forEach(se=>{
+      let d = '', pen = false;
+      se.pts.forEach(p=>{ if(p.v == null){ pen = false; return; } d += `${pen?'L':'M'}${X(+p.t).toFixed(1)},${Y(p.v).toFixed(1)} `; pen = true; });
+      if(se.area && se.pts.length){ const a = se.pts.filter(p=>p.v!=null);
+        svg += `<path d="M${X(+a[0].t)},${top+sh} ${a.map(p=>`L${X(+p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ')} L${X(+a[a.length-1].t)},${top+sh} Z" fill="${se.area}"/>`; }
+      svg += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.w ?? 1.8}" stroke-linejoin="round" ${se.dash ? `stroke-dasharray="${se.dash}"` : ''}/>`;
+    });
+    top += sh + gap;
+  });
+  // Tages-Raster
+  const days = []; const d0 = new Date(t0); d0.setHours(0,0,0,0);
+  for(let d = +d0 + 864e5; d < t1; d += 864e5) days.push(d);
+  const lastStrip = strips.length*(sh+gap) - gap;
+  svg += days.map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="0" y2="${lastStrip}" stroke="rgba(255,255,255,.07)"/>
+    <text x="${X(d)+4}" y="${lastStrip+15}" font-size="10" fill="rgba(232,238,248,.38)" font-family="JetBrains Mono">${WD[new Date(d).getDay()]} ${new Date(d).getDate()}.</text>`).join('');
+  svg += `<line class="mhov" x1="0" x2="0" y1="0" y2="${lastStrip}" stroke="rgba(255,255,255,.4)" opacity="0"/>
+    <rect class="mhit" x="${pl}" y="0" width="${W-pl-pr}" height="${lastStrip}" fill="transparent"/>`;
+  return { html:`<svg viewBox="0 0 ${W} ${H}">${svg}</svg><div class="sn-tip"></div>`, X, W, pl, pr };
+}
+function bindStripTip(box, strips, chart, t0, t1){
+  const svg = box.querySelector('svg'), tip = box.querySelector('.sn-tip'), hov = box.querySelector('.mhov'), hit = box.querySelector('.mhit');
+  if(!svg || !hit) return;
+  const near = (pts, t) => { let b = null, bd = Infinity; for(const p of pts){ const d = Math.abs(p.t - t); if(d < bd){ bd = d; b = p; } } return bd < 2*36e5 ? b : null; };
+  const move = e=>{
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const t = t0 + (loc.x - chart.pl)/(chart.W - chart.pl - chart.pr)*(t1 - t0);
+    if(t < t0 || t > t1) return;
+    hov.setAttribute('x1', chart.X(t)); hov.setAttribute('x2', chart.X(t)); hov.setAttribute('opacity', 1);
+    const dt = new Date(t);
+    tip.innerHTML = `<b>${WD[dt.getDay()]} ${dt.getDate()}. · ${hm(dt)}</b><br>` + strips.flatMap(s => s.series.map(se=>{
+      const p = near(se.pts, t); return p && p.v != null ? `${se.name}: <b>${se.fmt(p.v)}</b>` : null; })).filter(Boolean).join('<br>');
+    const rect = svg.getBoundingClientRect();
+    tip.style.left = (chart.X(t)/chart.W*rect.width) + 'px'; tip.style.top = '0px'; tip.style.opacity = 1;
+  };
+  hit.addEventListener('mousemove', move);
+  hit.addEventListener('mouseleave', ()=>{ tip.style.opacity = 0; hov.setAttribute('opacity', 0); });
+}
+
+async function loadStations(){
+  const box = document.getElementById('stations');
+  const head = `<div class="ph"><div><div class="eyebrow">Live-Messwerte · Lawinenwarndienst Tirol</div><h2>Messstationen</h2></div>
+    <a class="ext" href="${LR_LINK(THU_SNOW.id)}" target="_blank" rel="noopener">lawinen.report ${EXT}</a></div>`;
+  try{
+    const l = await (LWD ?? loadLwd());
+    const s = l.snow, w = l.wind, sw = l.snowW || [], ww = l.windW || [];
+    if(!s && !w && !sw.length && !ww.length) throw new Error('keine Daten');
+    const sLast = lastWith(sw, 'HS'), wLast = lastWith(ww, 'TA');
+    const hs = sLast ? sLast.HS*100 : s?.HS;
+    const sT = sLast?.t ?? (s ? new Date(s.date) : null), wT = wLast?.t ?? (w ? new Date(w.date) : null);
+    const wTemp = wLast ? wLast.TA - K0 : w?.LT, sTemp = lastWith(sw, 'TA') ? lastWith(sw, 'TA').TA - K0 : s?.LT;
+    const wv = wLast?.VW != null ? wLast.VW*3.6 : w?.WG, wg = wLast?.VW_MAX != null ? wLast.VW_MAX*3.6 : w?.WG_BOE, wd = wLast?.DW ?? w?.WR;
+    const rh = wLast?.RH != null ? wLast.RH*100 : w?.RH, td = wLast?.TD != null ? wLast.TD - K0 : w?.TD;
+    const cls = v => v == null ? '' : v > .5 ? 'up' : v < -.5 ? 'dn' : '';
+    const row = (k, v, c='') => `<div class="st-row"><span>${k}</span><b class="${c}">${v}</b></div>`;
+    const tiles = `
+      <div class="st-grid">
+        <div class="st-tile snow">
+          <div class="k">Schneestation · ${nf(THU_SNOW.ele)} m${sT ? ' · ' + hm(sT) : ''}</div>
+          <div class="big">${hs != null ? r(hs) : '–'}<small>cm Schnee</small></div>
+          ${row('Δ 24 h · 48 h · 72 h', `${sgn(s?.HSD24)} · ${sgn(s?.HSD48)} · ${sgn(s?.HSD72)} cm`, cls(s?.HSD72))}
+          ${row('Niederschlag 24 h · 72 h', s ? `${nf1(s.N24 ?? 0)} · ${nf1(s.N72 ?? 0)} mm` : '–')}
+          ${row('Temperatur', sTemp != null ? `${nf1(sTemp)}°` : '–')}
+          ${row('Min · Max 24 h', s?.LT_MIN != null ? `${fmtT(s.LT_MIN)} · ${fmtT(s.LT_MAX)}` : '–')}
+        </div>
+        <div class="st-tile">
+          <div class="k">Windstation · ${nf(THU_WIND.ele)} m${wT ? ' · ' + hm(wT) : ''}</div>
+          <div class="big">${wTemp != null ? nf1(wTemp) : '–'}<small>°C</small></div>
+          ${row('Wind', wv != null ? `${wd != null ? WARR(wd) : ''}${r(wv)} km/h ${wd != null ? dir(wd) : ''}` : '–')}
+          ${row('Böen', wg != null ? `${r(wg)} km/h` : '–')}
+          ${row('Feuchte · Taupunkt', rh != null ? `${r(rh)} % · ${td != null ? fmtT(td) : '–'}` : '–')}
+          ${row('Min · Max 24 h', w?.LT_MIN != null ? `${fmtT(w.LT_MIN)} · ${fmtT(w.LT_MAX)}` : '–')}
+        </div>
+      </div>`;
+
+    // 7-Tage-Verlauf
+    const t1 = Date.now(), t0 = t1 - 7*864e5;
+    const inR = p => +p.t >= t0;
+    const strips = [
+      { label:'SCHNEEHÖHE CM', min:0, series:[{ name:'Schneehöhe', color:'#8fd8ff', area:'rgba(143,216,255,.16)', w:2.2,
+          pts:sw.filter(inR).map(p=>({ t:p.t, v:p.HS != null ? p.HS*100 : null })), fmt:v=>`${r(v)} cm` }] },
+      { label:'TEMPERATUR °C', zero:true, series:[
+          { name:`${nf(THU_WIND.ele)} m`, color:'#ffb36b', pts:ww.filter(inR).map(p=>({ t:p.t, v:p.TA != null ? p.TA - K0 : null })), fmt:v=>`${nf1(v)}°` },
+          { name:`${nf(THU_SNOW.ele)} m`, color:'rgba(232,238,248,.55)', w:1.4, pts:sw.filter(inR).map(p=>({ t:p.t, v:p.TA != null ? p.TA - K0 : null })), fmt:v=>`${nf1(v)}°` } ] },
+      { label:'WIND KM/H', min:0, series:[
+          { name:'Böen', color:'rgba(255,77,94,.75)', w:1.2, pts:ww.filter(inR).map(p=>({ t:p.t, v:p.VW_MAX != null ? p.VW_MAX*3.6 : null })), fmt:v=>`${r(v)} km/h` },
+          { name:'Wind', color:'#7aa8ff', area:'rgba(122,168,255,.18)', pts:ww.filter(inR).map(p=>({ t:p.t, v:p.VW != null ? p.VW*3.6 : null })), fmt:v=>`${r(v)} km/h` } ] },
+    ];
+    const chart = multiStrip(strips, t0, t1);
+    box.innerHTML = head + tiles + `
+      <div class="eyebrow" style="margin-bottom:8px">Letzte 7 Tage</div>
+      <div class="mchart">${chart.html}</div>
+      <div class="sn-leg">
+        <span><i style="background:#ffb36b"></i>Windstation</span><span><i style="background:rgba(232,238,248,.55)"></i>Schneestation</span>
+        <span><i style="background:#7aa8ff"></i>Mittelwind</span><span><i style="background:rgba(255,77,94,.75)"></i>Böen</span>
+      </div>
+      <div class="mini" style="margin-top:10px">Schneestation: Tiroler Wasserkraft AG (seit 1990) · Windstation: LWD Tirol (seit 1995)</div>`;
+    bindStripTip(box.querySelector('.mchart'), strips, chart, t0, t1);
+  }catch(e){
+    console.warn('Stationen:', e);
+    box.innerHTML = head + `<div class="err">Messstationen gerade nicht erreichbar.</div>`;
+  }
+}
+
+// Schneehöhen-Verlauf Thurntaler: rollierende 365 Tage (aktueller + letzter Winter)
+async function getThuSnowDaily(){
+  const key = 'hpt-thusnow-v1';
+  try{ const c = JSON.parse(localStorage.getItem(key)); if(c && Date.now() - c.ts < 3*36e5 && c.days?.length) return c; }catch(e){}
+  const rows = await fetchSmet('winter', THU_SNOW.smet);
+  const acc = {};
+  rows.forEach(p=>{ if(p.HS == null || p.HS < 0 || p.HS > 8) return; const k = dayKey(p.t); (acc[k] ??= []).push(p.HS*100); });
+  const days = Object.keys(acc).sort();
+  const c = { ts:Date.now(), days, vals:days.map(k => { const a = acc[k].sort((x,y)=>x-y); return a[Math.floor(a.length/2)]; }) };
+  try{ localStorage.setItem(key, JSON.stringify(c)); }catch(e){}
+  return c;
+}
+async function loadThuSnow(){
+  const box = document.getElementById('snowthu');
+  const head = `<div class="ph"><div><div class="eyebrow">Schneehöhe · Schneestation Thurntaler ${nf(THU_SNOW.ele)} m</div><h2>Schneehöhen-Verlauf Thurntaler</h2></div>
+    <a class="ext" href="${LR_LINK(THU_SNOW.id)}" target="_blank" rel="noopener">Daten ${EXT}</a></div>`;
+  try{
+    const [h, l] = await Promise.all([getThuSnowDaily(), (LWD ?? loadLwd()).catch(()=>null)]);
+    const seasons = {};
+    h.days.forEach((ds,i)=>{ const sp = seasonPos(ds); if(!sp || sp.dos >= SEASON_LEN) return; (seasons[sp.sy] ??= new Array(SEASON_LEN).fill(null))[sp.dos] = h.vals[i]; });
+    const todayStr = dayKey(new Date()), tp = seasonPos(todayStr);
+    const cs = tp ? tp.sy : +todayStr.slice(0,4), ps = cs - 1;
+    const live = lastWith(l?.snowW, 'HS');
+    const liveV = live && Date.now() - live.t < 6*36e5 ? live.HS*100 : null;
+    if(tp && liveV != null && tp.dos < SEASON_LEN) (seasons[cs] ??= new Array(SEASON_LEN).fill(null))[tp.dos] = liveV;
+    const cur = seasons[cs] || new Array(SEASON_LEN).fill(null), prev = seasons[ps] || new Array(SEASON_LEN).fill(null);
+    const tdos = tp ? Math.min(tp.dos, SEASON_LEN-1) : null;
+    const todayVal = liveV ?? (tdos != null ? cur.slice(0, tdos+1).filter(v=>v!=null).pop() : null);
+    const maxOf = arr => arr.reduce((b,v,i)=> v != null && v > b.v ? { v, i } : b, { v:-1, i:-1 });
+    const cMax = maxOf(cur), pMax = maxOf(prev);
+    const prevSame = tdos != null ? prev[tdos] : null;
+    const dosDate = (sy, dos) => new Date(Date.UTC(sy, 9, 1) + dos*864e5);
+    const dFmt = d => d.toLocaleDateString('de-AT', { day:'numeric', month:'short', timeZone:'UTC' });
+    const sl = sy => `${sy}/${String(sy+1).slice(2)}`;
+    const firstPrev = prev.findIndex(v => v != null);
+
+    const W = 760, H = 240, pl = 36, pr = 12, pt = 12, pb = 26;
+    const yMax = Math.ceil(Math.max(50, cMax.v, pMax.v) * 1.12 / 25) * 25;
+    const X = dos => pl + dos/(SEASON_LEN-1)*(W-pl-pr), Y = v => pt + (1 - v/yMax)*(H-pt-pb);
+    const line = arr => { let s = '', pen = false; arr.forEach((v,i)=>{ if(v==null){ pen = false; return; } s += `${pen?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)} `; pen = true; }); return s; };
+    const area = arr => { const idx = arr.map((v,i)=>v!=null?i:null).filter(i=>i!=null); return idx.length ? `M${X(idx[0])},${Y(0)} ` + idx.map(i=>`L${X(i).toFixed(1)},${Y(arr[i]).toFixed(1)}`).join(' ') + ` L${X(idx[idx.length-1])},${Y(0)} Z` : ''; };
+    const grid = []; for(let v=0; v<=yMax; v+=yMax>150?50:25) grid.push(`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,${v?.06:.15})"/><text x="${pl-6}" y="${Y(v)+3.5}" text-anchor="end" font-size="10" fill="rgba(232,238,248,.38)" font-family="JetBrains Mono">${v}</text>`);
+    const months = MONTHS.map(([n,d])=>`<line x1="${X(d)}" x2="${X(d)}" y1="${pt}" y2="${H-pb}" stroke="rgba(255,255,255,.04)"/><text x="${X(d)+4}" y="${H-8}" font-size="10" fill="rgba(232,238,248,.38)" font-family="JetBrains Mono">${n}</text>`).join('');
+    const todayMark = tdos != null ? `<line x1="${X(tdos)}" x2="${X(tdos)}" y1="${pt}" y2="${H-pb}" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 3"/>
+      ${todayVal != null ? `<circle cx="${X(tdos)}" cy="${Y(todayVal)}" r="4.5" fill="#fff"/><circle cx="${X(tdos)}" cy="${Y(todayVal)}" r="9" fill="none" stroke="#8fd8ff" stroke-opacity=".5"/>` : ''}` : '';
+    const pMaxMark = pMax.i >= 0 ? `<circle cx="${X(pMax.i)}" cy="${Y(pMax.v)}" r="3.5" fill="#ffb36b"/><text x="${X(pMax.i)}" y="${Y(pMax.v)-9}" text-anchor="middle" font-size="10.5" fill="#ffb36b" font-family="JetBrains Mono">${r(pMax.v)}</text>` : '';
+    const diff = todayVal != null && prevSame != null ? todayVal - prevSame : null;
+
+    box.innerHTML = head + `
+      <div class="sn-stats">
+        <div class="sn-stat hero"><div class="k">Heute</div><div class="v">${todayVal != null ? r(todayVal) : '–'}<small>cm</small></div>
+          <div class="s">${l?.snow?.HSD24 != null ? sgn(l.snow.HSD24, ' cm') + ' in 24 h' : 'Schneestation ' + nf(THU_SNOW.ele) + ' m'}</div></div>
+        <div class="sn-stat"><div class="k">Vor einem Jahr</div><div class="v">${prevSame != null ? r(prevSame) : '–'}<small>cm</small></div>
+          <div class="s">${diff != null ? sgn(diff, ' cm') + ' heuer' : 'keine Messung'}</div></div>
+        <div class="sn-stat"><div class="k">Max. Winter ${sl(cs)}</div><div class="v">${cMax.i >= 0 ? r(cMax.v) : '–'}<small>cm</small></div>
+          <div class="s">${cMax.i >= 0 ? dFmt(dosDate(cs, cMax.i)) : 'noch kein Schnee'}</div></div>
+        <div class="sn-stat rec"><div class="k">Max. Winter ${sl(ps)}</div><div class="v">${pMax.i >= 0 ? r(pMax.v) : '–'}<small>cm</small></div>
+          <div class="s">${pMax.i >= 0 ? dFmt(dosDate(ps, pMax.i)) : 'keine Daten'}</div></div>
+      </div>
+      <div class="sn-chart" id="thchart">
+        <svg viewBox="0 0 ${W} ${H}">
+          <defs><linearGradient id="gSnowT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff" stop-opacity=".45"/><stop offset="1" stop-color="#8fd8ff" stop-opacity=".02"/></linearGradient>
+            <linearGradient id="gSnowP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b" stop-opacity=".16"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></linearGradient></defs>
+          ${grid.join('')}${months}
+          <path d="${area(prev)}" fill="url(#gSnowP)"/>
+          <path d="${line(prev)}" fill="none" stroke="rgba(255,179,107,.7)" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="${area(cur)}" fill="url(#gSnowT)"/>
+          <path d="${line(cur)}" fill="none" stroke="#8fd8ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          ${pMaxMark}${todayMark}
+          <line id="thhov" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="rgba(255,255,255,.4)" opacity="0"/>
+          <rect id="thhit" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent"/>
+        </svg>
+        <div class="sn-tip" id="thtip"></div>
+      </div>
+      <div class="sn-leg">
+        <span><i style="background:#8fd8ff"></i>Winter ${sl(cs)}</span>
+        <span><i style="background:rgba(255,179,107,.75)"></i>Winter ${sl(ps)}</span>
+      </div>
+      <div class="mini" style="margin-top:10px">Tagesmedian aus 15-min-Messung · Tiroler Wasserkraft AG über Lawinenwarndienst Tirol${firstPrev > 0 ? ` · Vorjahr ab ${dFmt(dosDate(ps, firstPrev))} verfügbar` : ''}</div>`;
+
+    const svg = box.querySelector('svg'), tip = document.getElementById('thtip'), hov = document.getElementById('thhov');
+    document.getElementById('thhit').addEventListener('mousemove', e=>{
+      const p2 = svg.createSVGPoint(); p2.x = e.clientX; p2.y = e.clientY;
+      const loc = p2.matrixTransform(svg.getScreenCTM().inverse());
+      const dos = Math.max(0, Math.min(SEASON_LEN-1, Math.round((loc.x - pl)/(W-pl-pr)*(SEASON_LEN-1))));
+      hov.setAttribute('x1', X(dos)); hov.setAttribute('x2', X(dos)); hov.setAttribute('opacity', 1);
+      tip.innerHTML = `<b>${dFmt(dosDate(cs, dos))}</b><br>` +
+        (cur[dos] != null ? `Winter ${sl(cs)}: <b>${r(cur[dos])} cm</b><br>` : '') +
+        (prev[dos] != null ? `Winter ${sl(ps)}: <b>${r(prev[dos])} cm</b>` : (cur[dos] == null ? 'keine Messung' : ''));
+      const rect = svg.getBoundingClientRect();
+      tip.style.left = (X(dos)/W*rect.width) + 'px'; tip.style.top = (Y(cur[dos] ?? prev[dos] ?? 0)/H*rect.height) + 'px'; tip.style.opacity = 1;
+    });
+    document.getElementById('thhit').addEventListener('mouseleave', ()=>{ tip.style.opacity = 0; hov.setAttribute('opacity', 0); });
+  }catch(e){
+    console.warn('Schnee Thurntaler:', e);
+    box.innerHTML = head + `<div class="err">Schneehöhen Thurntaler gerade nicht erreichbar.</div>`;
+  }
+}
+
 /* ================= Mond & Sternenhimmel (astronomy-engine) ================= */
 // Hellste Sterne: [Name, Rektaszension h, Deklination °, Helligkeit mag]
 const STARS = [
@@ -1328,6 +1651,7 @@ async function refreshAll(){
   btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin');
   refreshCams();
   loadWarnings(); loadAvalanche(); loadRadar();
+  loadLwd(); loadStations(); loadThuSnow();
   await loadAllWeather();
   renderChips();
   loadSnow(); renderSky();
